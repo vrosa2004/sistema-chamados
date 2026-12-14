@@ -1,0 +1,33 @@
+# Compilados
+out/
+target/
+build/
+*.class
+*.jar
+*.war
+
+# IntelliJ: arquivos pessoais
+# (o .iml, misc.xml e modules.xml ficam versionados: guardam a pasta src e o JDK)
+.idea/workspace.xml
+.idea/shelf/
+.idea/dataSources/
+.idea/dataSources.local.xml
+
+# Outras IDEs
+.vscode/
+.classpath
+.project
+.settings/
+bin/
+
+# Logs
+*.log
+hs_err_pid*
+
+# Segredos
+.env
+
+# Sistema operacional
+.DS_Store
+Thumbs.db
+desktop.ini

@@ -19,6 +19,7 @@ public class Main {
                     System.out.println("Escreva seu problema: ");
                     String problema = sc.nextLine();
                     problemas[i] = problema;
+                    i++;
                     break;
 
                 case 2:
@@ -28,7 +29,9 @@ public class Main {
                         break;
                     }
                     for (String prob : problemas) {
-                        System.out.println(prob);
+                        if (prob != null) {
+                            System.out.println(prob);
+                        }
                     }
                     break;
 
@@ -40,7 +43,6 @@ public class Main {
                 default:
                     System.out.println("Numero não identificado, por favor digite os números correspondentes\n\n");
             }
-            i++;
         } while(teste);
     }
 }

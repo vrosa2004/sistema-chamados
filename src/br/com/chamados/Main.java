@@ -39,7 +39,7 @@ public class Main {
                     }
                     for (Chamado prob : chamados) {
                         if (prob != null) {
-                            System.out.println(prob);
+                            System.out.println(prob + "\n\n");
                         }
                     }
                     break;

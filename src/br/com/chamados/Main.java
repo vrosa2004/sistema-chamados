@@ -2,6 +2,8 @@ package br.com.chamados;
 
 import br.com.chamados.model.Chamado;
 import br.com.chamados.model.Usuario;
+import br.com.chamados.repository.ChamadoRepository;
+import br.com.chamados.repository.ChamadoRepositoryMemoria;
 
 import java.util.Scanner;
 
@@ -9,14 +11,14 @@ public class Main {
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
         boolean teste = true;
-        int i = 0;
-        Chamado[] chamados = new Chamado[10];
+        long proximoId = 0;
+        ChamadoRepository repository = new ChamadoRepositoryMemoria();
 
         Usuario solicitante = new Usuario(1, "Vinicius", "vinicius.teste@gmail.com");
 
         do {
 
-            System.out.println("1 - Abrir chamado\n2 - Listar chamados\n0 - Sair\n");
+            System.out.println("1 - Abrir chamado\n2 - Listar chamados\n3 - Iniciar atendimento\n4 - Concluir chamado\n0 - Sair\n");
             int menuChamado = sc.nextInt();
             sc.nextLine();
 
@@ -24,25 +26,61 @@ public class Main {
                 case 1:
                     System.out.println("Escreva o titulo do seu problema: ");
                     String titulo = sc.nextLine();
-                    System.out.println("Descreva seu probllema: ");
+                    System.out.println("Descreva seu problema: ");
                     String descricao = sc.nextLine();
 
-                    chamados[i] = new Chamado(i + 1, titulo, descricao, solicitante);
-                    i++;
+                    Chamado novoChamado = new Chamado(proximoId + 1, titulo, descricao, solicitante);
+
+                    repository.salvar(novoChamado);
+                    proximoId++;
+
                     break;
 
                 case 2:
                     System.out.println("Os chamados são:\n\n");
-                    if (chamados[0] == null){
+                    Chamado[] lista = repository.listarTodos();
+                    if (lista[0] == null){
                         System.out.println("Sem chamados cadastrados");
                         break;
                     }
-                    for (Chamado prob : chamados) {
+                    for (Chamado prob : lista) {
                         if (prob != null) {
                             System.out.println(prob + "\n\n");
                         }
                     }
                     break;
+
+                case 3:
+                    System.out.println("Insira o ID do chamado: \n");
+                    long id = sc.nextLong();
+                    sc.nextLine();
+
+                    Chamado chamado = repository.buscarPorId(id);
+
+                    if (chamado == null) {
+                        System.out.println("Nenhum chamado encontrado com esse ID");
+                        break;
+                    }
+                    else {
+                        chamado.iniciarAtendimento();
+                        break;
+                    }
+
+                case 4:
+                    System.out.println("Insira o ID do chamado: \n");
+                    long id2 = sc.nextLong();
+                    sc.nextLine();
+
+                    Chamado chamado2 = repository.buscarPorId(id2);
+
+                    if (chamado2 == null) {
+                        System.out.println("Nenhum chamado encontrado com esse ID");
+                        break;
+                    }
+                    else {
+                        chamado2.concluir();
+                        break;
+                    }
 
                 case 0:
                     System.out.println("Sistema encerrado");

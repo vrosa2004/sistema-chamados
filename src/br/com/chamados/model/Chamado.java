@@ -67,6 +67,28 @@ public class Chamado {
         this.dataAbertura = LocalDateTime.now();
     }
 
+    public boolean iniciarAtendimento() {
+        if (this.status == StatusChamado.ABERTO) {
+            this.status = StatusChamado.EM_ATENDIMENTO;
+            return true;
+        }
+        else {
+            System.out.println("\nChamado não esta aberto");
+            return false;
+        }
+    }
+
+    public boolean concluir() {
+        if (this.status == StatusChamado.EM_ATENDIMENTO) {
+            this.status = StatusChamado.CONCLUIDO;
+            return true;
+        }
+        else {
+            System.out.println("\nChamado não esta em atendimento");
+            return false;
+        }
+    }
+
     @Override
     public String toString() {
         return "Chamado:" +

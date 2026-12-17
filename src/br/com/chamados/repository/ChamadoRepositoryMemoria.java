@@ -1,32 +1,33 @@
 package br.com.chamados.repository;
 
+import br.com.chamados.exception.ChamadoNaoEncontradoException;
 import br.com.chamados.model.Chamado;
+
+import java.util.ArrayList;
+import java.util.LinkedHashMap;
+import java.util.List;
 
 public class ChamadoRepositoryMemoria implements ChamadoRepository {
 
-    private Chamado[] chamados = new Chamado[10];
-    private int contador = 0;
+    private LinkedHashMap<Long, Chamado> chamados = new LinkedHashMap<>();
 
     @Override
     public void salvar(Chamado chamado) {
-        if (contador < chamados.length) {
-            chamados[contador] = chamado;
-            contador++;
-        }
+        chamados.put(chamado.getId(), chamado);
     }
 
     @Override
-    public Chamado[] listarTodos() {
-        return this.chamados;
+    public List<Chamado> listarTodos() {
+        return new ArrayList<>(chamados.values());
     }
 
     @Override
     public Chamado buscarPorId(long id) {
-        for (Chamado chamado : chamados) {
-            if (chamado != null && chamado.getId() == id) {
-                return chamado;
-            }
+        Chamado chamado = chamados.get(id);
+
+        if (chamado == null) {
+            throw new ChamadoNaoEncontradoException("Chamado com ID " + id + " não encontrado.");
         }
-        return null;
+        return chamado;
     }
 }

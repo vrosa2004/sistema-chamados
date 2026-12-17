@@ -1,5 +1,7 @@
 package br.com.chamados.model;
 
+import br.com.chamados.exception.TransicaoStatusInvalidaException;
+
 import java.time.LocalDateTime;
 
 public class Chamado {
@@ -38,10 +40,6 @@ public class Chamado {
         return status;
     }
 
-    public void setStatus(StatusChamado status) {
-        this.status = status;
-    }
-
     public Usuario getSolicitante() {
         return solicitante;
     }
@@ -67,25 +65,21 @@ public class Chamado {
         this.dataAbertura = LocalDateTime.now();
     }
 
-    public boolean iniciarAtendimento() {
+    public void iniciarAtendimento() {
         if (this.status == StatusChamado.ABERTO) {
             this.status = StatusChamado.EM_ATENDIMENTO;
-            return true;
         }
         else {
-            System.out.println("\nChamado não esta aberto");
-            return false;
+            throw new TransicaoStatusInvalidaException("O chamado não estava em aberto, por isso não pode ser alterado para em atendimento.");
         }
     }
 
-    public boolean concluir() {
+    public void concluir() {
         if (this.status == StatusChamado.EM_ATENDIMENTO) {
             this.status = StatusChamado.CONCLUIDO;
-            return true;
         }
         else {
-            System.out.println("\nChamado não esta em atendimento");
-            return false;
+            throw new TransicaoStatusInvalidaException("O chamado não estava em atendimento, por isso não pode ser alterado para concluido.");
         }
     }
 
